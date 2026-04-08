@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PigOut Roasters — Commercial Grade Rotisserie Equipment</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ember: '#F97316',
+            amber: '#F59E0B',
+            glow: '#FCD34D',
+            coal: '#0D0D0D',
+            ash: '#1A1A1A',
+            smoke: '#242424',
+            cinder: '#2E2E2E',
+            steel: '#3D3D3D',
+            mist: '#8A8A8A',
+            chalk: '#E5E5E5',
+          },
+          fontFamily: {
+            display: ['Bebas Neue', 'cursive'],
+            body: ['Barlow', 'sans-serif'],
+            condensed: ['Barlow Condensed', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: #0D0D0D;
+      color: #E5E5E5;
+      font-family: 'Barlow', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── Fire gradient text ── */
+    .fire-text {
+      background: linear-gradient(135deg, #F97316 0%, #FCD34D 60%, #F59E0B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── Noise overlay on hero ── */
+    .noise::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: 0.3;
+    }
+
+    /* ── Ember glow pulse on CTA buttons ── */
+    @keyframes ember-pulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(249,115,22,0.4), 0 0 60px rgba(249,115,22,0.15); }
+      50%       { box-shadow: 0 0 30px rgba(249,115,22,0.7), 0 0 80px rgba(249,115,22,0.3); }
+    }
+    .ember-glow { animation: ember-pulse 2.8s ease-in-out infinite; }
+
+    /* ── Slide-up reveal ── */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .slide-up { animation: slideUp 0.8s cubic-bezier(0.16,1,0.3,1) both; }
+    .delay-1  { animation-delay: 0.15s; }
+    .delay-2  { animation-delay: 0.3s; }
+    .delay-3  { animation-delay: 0.45s; }
+    .delay-4  { animation-delay: 0.6s; }
+
+    /* ── Fade-in on scroll ── */
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── Product card hover ── */
+    .product-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+    }
+    .product-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(249,115,22,0.18) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: 1;
+    }
+    .product-card:hover { transform: translateY(-6px); }
+    .product-card:hover::before { opacity: 1; }
+    .product-card .card-border {
+      position: absolute;
+      inset: 0;
+      border: 1px solid transparent;
+      transition: border-color 0.4s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .product-card:hover .card-border { border-color: rgba(249,115,22,0.5); }
+
+    /* ── Stat counter ── */
+    @keyframes countUp {
+      from { opacity: 0; transform: scale(0.8); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    .stat-num { animation: countUp 0.6s cubic-bezier(0.16,1,0.3,1) both; }
+
+    /* ── Nav link underline ── */
+    .nav-link {
+      position: relative;
+      letter-spacing: 0.08em;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1.5px;
+      background: #F97316;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    /* ── Gallery hover ── */
+    .gallery-item {
+      overflow: hidden;
+      position: relative;
+    }
+    .gallery-item img {
+      transition: transform 0.6s cubic-bezier(0.16,1,0.3,1);
+    }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-item .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .gallery-item:hover .overlay { opacity: 1; }
+
+    /* ── Divider flame ── */
+    .flame-divider {
+      width: 64px; height: 3px;
+      background: linear-gradient(90deg, #F97316, #FCD34D);
+      border-radius: 2px;
+    }
+
+    /* ── Sticky nav on scroll ── */
+    #navbar { transition: background 0.4s ease, box-shadow 0.4s ease; }
+    #navbar.scrolled {
+      background: rgba(13,13,13,0.97) !important;
+      box-shadow: 0 2px 40px rgba(0,0,0,0.6);
+      backdrop-filter: blur(12px);
+    }
+
+    /* ── Mobile menu ── */
+    #mobile-menu { transition: max-height 0.4s ease, opacity 0.3s ease; max-height: 0; opacity: 0; overflow: hidden; }
+    #mobile-menu.open { max-height: 400px; opacity: 1; }
+
+    /* ── Feature icon glow ── */
+    .feat-icon {
+      width: 56px; height: 56px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 12px;
+      background: rgba(249,115,22,0.1);
+      border: 1px solid rgba(249,115,22,0.25);
+      font-size: 1.6rem;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .feat-icon:hover { background: rgba(249,115,22,0.2); border-color: rgba(249,115,22,0.6); }
+
+    /* ── Use case card ── */
+    .use-card {
+      border: 1px solid rgba(255,255,255,0.06);
+      background: rgba(255,255,255,0.02);
+      transition: border-color 0.3s, background 0.3s, transform 0.3s;
+    }
+    .use-card:hover {
+      border-color: rgba(249,115,22,0.35);
+      background: rgba(249,115,22,0.04);
+      transform: translateY(-4px);
+    }
+
+    /* ── Testimonial quote ── */
+    .testimonial-card {
+      border-left: 3px solid #F97316;
+      background: rgba(255,255,255,0.03);
+      border-top: 1px solid rgba(255,255,255,0.05);
+      border-right: 1px solid rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* ── Scroll indicator ── */
+    @keyframes bounce {
+      0%, 80%, 100% { transform: translateY(0); }
+      40%           { transform: translateY(8px); }
+    }
+    .bounce { animation: bounce 2s infinite; }
+
+    /* ── Button styles ── */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, #F97316, #F59E0B);
+      color: #000;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 14px 36px;
+      border-radius: 3px;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-2px); }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: transparent;
+      color: #E5E5E5;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 13px 36px;
+      border-radius: 3px;
+      border: 1px solid rgba(255,255,255,0.3);
+      transition: border-color 0.3s, color 0.3s, transform 0.2s;
+    }
+    .btn-outline:hover { border-color: #F97316; color: #F97316; transform: translateY(-2px); }
+
+    /* ── Horizontal rule ── */
+    .section-rule {
+      width: 100%; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(249,115,22,0.3), transparent);
+    }
+
+    /* Step number ── */
+    .step-num {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 5rem;
+      line-height: 1;
+      color: rgba(249,115,22,0.12);
+      position: absolute;
+      top: -12px; left: -8px;
+      pointer-events: none;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════ NAVBAR ═══ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-gradient-to-b from-black/80 to-transparent">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-3">
+      <span class="text-ember text-2xl">🔥</span>
+      <div>
+        <span class="font-display text-2xl tracking-wider text-white">PIGOUT</span>
+        <span class="font-display text-2xl tracking-wider fire-text ml-1">ROASTERS</span>
+      </div>
+    </a>
+
+    <!-- Desktop nav -->
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#about"    class="nav-link text-sm font-condensed font-semibold tracking-widest text-chalk/80 hover:text-chalk uppercase">About</a>
+      <a href="#products" class="nav-link text-sm font-condensed font-semibold tracking-widest text-chalk/80 hover:text-chalk uppercase">Products</a>
+      <a href="#how"      class="nav-link text-sm font-condensed font-semibold tracking-widest text-chalk/80 hover:text-chalk uppercase">How It Works</a>
+      <a href="#why"      class="nav-link text-sm font-condensed font-semibold tracking-widest text-chalk/80 hover:text-chalk uppercase">Why Us</a>
+      <a href="#contact"  class="btn-primary text-sm ember-glow">Get a Quote</a>
+    </div>
+
+    <!-- Mobile toggle -->
+    <button id="menu-btn" class="md:hidden text-chalk focus:outline-none" aria-label="Menu">
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="md:hidden bg-ash/98 border-t border-white/5">
+    <div class="px-6 py-4 flex flex-col gap-5">
+      <a href="#about"    class="text-chalk/80 font-condensed font-semibold tracking-widest text-sm uppercase" onclick="closeMobile()">About</a>
+      <a href="#products" class="text-chalk/80 font-condensed font-semibold tracking-widest text-sm uppercase" onclick="closeMobile()">Products</a>
+      <a href="#how"      class="text-chalk/80 font-condensed font-semibold tracking-widest text-sm uppercase" onclick="closeMobile()">How It Works</a>
+      <a href="#why"      class="text-chalk/80 font-condensed font-semibold tracking-widest text-sm uppercase" onclick="closeMobile()">Why Us</a>
+      <a href="#contact"  class="btn-primary w-full justify-center" onclick="closeMobile()">Get a Quote</a>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════════ HERO ═══ -->
+<section class="relative min-h-screen flex items-center noise overflow-hidden">
+
+  <!-- Background image + overlays -->
+  <div class="absolute inset-0 z-0">
+    <img
+      src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=1600&auto=format&fit=crop&q=80"
+      alt="BBQ roasting fire"
+      class="w-full h-full object-cover object-center"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-black via-black/75 to-black/30"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/50"></div>
+  </div>
+
+  <!-- Fire ambient glow (bottom) -->
+  <div class="absolute bottom-0 left-0 right-0 h-64 bg-gradient-to-t from-ember/20 to-transparent z-0 pointer-events-none"></div>
+
+  <!-- Content -->
+  <div class="relative z-10 max-w-7xl mx-auto px-6 pt-28 pb-20 w-full">
+    <div class="max-w-3xl">
+
+      <!-- Pre-headline badge -->
+      <div class="slide-up inline-flex items-center gap-2 bg-ember/15 border border-ember/30 rounded-full px-4 py-1.5 mb-8">
+        <span class="text-ember text-xs">●</span>
+        <span class="font-condensed font-semibold tracking-widest text-xs text-ember uppercase">Commercial Grade · Made in North America</span>
+      </div>
+
+      <!-- Main headline -->
+      <h1 class="slide-up delay-1 font-display text-[clamp(3.5rem,10vw,7.5rem)] leading-none text-white mb-6 tracking-wide">
+        BUILT FOR<br>
+        <span class="fire-text">THE FIRE.</span><br>
+        PROVEN IN<br>THE FIELD.
+      </h1>
+
+      <!-- Sub-copy -->
+      <p class="slide-up delay-2 font-body text-lg md:text-xl text-chalk/75 max-w-xl mb-10 leading-relaxed font-light">
+        PigOut Roasters are the gold standard for caterers, event operators, and serious pitmasters who demand professional results — every roast, every time. Whole pigs, lambs, beef, and more. Roasted to perfection.
+      </p>
+
+      <!-- CTAs -->
+      <div class="slide-up delay-3 flex flex-wrap items-center gap-4 mb-14">
+        <a href="#products" class="btn-primary ember-glow">
+          Explore Our Roasters
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+        </a>
+        <a href="#about" class="btn-outline">
+          Our Story
+        </a>
+      </div>
+
+      <!-- Mini stats row -->
+      <div class="slide-up delay-4 flex flex-wrap gap-x-10 gap-y-4">
+        <div>
+          <p class="font-display text-4xl fire-text">100 lbs</p>
+          <p class="font-condensed text-xs tracking-widest text-mist uppercase">Roasted in 5 Hours</p>
+        </div>
+        <div class="w-px bg-white/10 self-stretch hidden sm:block"></div>
+        <div>
+          <p class="font-display text-4xl fire-text">16+</p>
+          <p class="font-condensed text-xs tracking-widest text-mist uppercase">Years in the Field</p>
+        </div>
+        <div class="w-px bg-white/10 self-stretch hidden sm:block"></div>
+        <div>
+          <p class="font-display text-4xl fire-text">Lifetime</p>
+          <p class="font-condensed text-xs tracking-widest text-mist uppercase">Warranty on Body & Burners</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll cue -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 bounce">
+    <span class="font-condensed text-xs tracking-widest text-white/40 uppercase">Scroll</span>
+    <svg class="w-4 h-4 text-ember" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════ ABOUT ═══ -->
+<section id="about" class="relative py-28 bg-ash">
+  <!-- Side accent -->
+  <div class="absolute left-0 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-ember/30 to-transparent"></div>
+
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid md:grid-cols-2 gap-16 items-center">
+
+      <!-- Image column -->
+      <div class="reveal relative">
+        <div class="absolute -top-6 -left-6 w-2/3 h-2/3 border border-ember/20 rounded-sm pointer-events-none"></div>
+        <img
+          src="https://images.unsplash.com/photo-1544025162-d76694265947?w=900&auto=format&fit=crop&q=80"
+          alt="Commercial roaster in action"
+          class="w-full aspect-[4/3] object-cover rounded-sm relative z-10"
+        />
+        <!-- Badge overlay -->
+        <div class="absolute -bottom-5 -right-5 z-20 bg-coal border border-ember/40 px-6 py-4 rounded-sm">
+          <p class="font-display text-3xl text-ember">2008</p>
+          <p class="font-condensed text-xs tracking-widest text-mist uppercase">Founded · NRA Chicago</p>
+        </div>
+      </div>
+
+      <!-- Text column -->
+      <div class="reveal">
+        <div class="flame-divider mb-6"></div>
+        <span class="font-condensed font-semibold tracking-widest text-xs text-ember uppercase block mb-4">Our Origin Story</span>
+        <h2 class="font-display text-5xl md:text-6xl text-white leading-none mb-8 tracking-wide">
+          ENGINEERED BY<br><span class="fire-text">A CATERER.</span><br>PROVEN BY THOUSANDS.
+        </h2>
+        <div class="space-y-5 text-chalk/70 font-body font-light text-base leading-relaxed">
+          <p>
+            Alan Dickson spent years catering events across the UK — wrestling with cumbersome roasters, chicken-wire tied pigs, and equipment that embarrassed rather than impressed. He knew there had to be a better way.
+          </p>
+          <p>
+            In 2007, Alan emigrated from Scotland to Ontario, Canada with a singular mission: build the world's best pig roaster. Working with engineers, he designed a system that roasts faster, looks stunning, and moves effortlessly across any terrain.
+          </p>
+          <p>
+            When it launched at the NRA in Chicago in 2008, the PigOut Roaster instantly became the leader in its field. Today it's the trusted choice of Golf & Country Clubs, wedding venues, ski resorts, and professional catering companies worldwide.
+          </p>
+          <blockquote class="border-l-2 border-ember pl-5 italic text-chalk/60 text-sm">
+            "We have made no compromises on quality. The PigOut Roaster helps owners attract clients — and WOW every single guest."
+            <footer class="mt-2 not-italic font-condensed tracking-wider text-xs text-mist">— Alan Dickson, Founder</footer>
+          </blockquote>
+        </div>
+        <div class="mt-10">
+          <a href="#products" class="btn-primary">See the Equipment</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════ PRODUCTS ═══ -->
+<section id="products" class="py-28 bg-coal">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <!-- Section header -->
+    <div class="reveal text-center mb-20">
+      <span class="font-condensed font-semibold tracking-widest text-xs text-ember uppercase block mb-3">The Arsenal</span>
+      <h2 class="font-display text-5xl md:text-7xl text-white leading-none tracking-wide mb-6">
+        COMMERCIAL GRADE<br><span class="fire-text">ROASTING EQUIPMENT</span>
+      </h2>
+      <p class="font-body font-light text-chalk/60 max-w-xl mx-auto text-base">
+        Every unit is hand-tooled from 304L 16-gauge food-grade stainless steel. Built to perform season after season, event after event.
+      </p>
+    </div>
+
+    <!-- Product cards -->
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <!-- Card 1: Propane Roaster -->
+      <div class="product-card bg-ash rounded-sm reveal">
+        <div class="card-border rounded-sm"></div>
+        <div class="relative overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=700&auto=format&fit=crop&q=80"
+            alt="Propane Roaster"
+            class="w-full aspect-[4/3] object-cover transition-transform duration-700 hover:scale-105"
+          />
+          <div class="absolute top-4 left-4 bg-ember text-black font-condensed font-bold text-xs tracking-widest uppercase px-3 py-1 rounded-sm">
+            Best Seller
+          </div>
+        </div>
+        <div class="p-7">
+          <h3 class="font-display text-3xl text-white tracking-wide mb-2">PROPANE ROASTER</h3>
+          <p class="font-condensed text-ember text-sm tracking-widest uppercase mb-4">The Flagship · POR Series</p>
+          <p class="font-body font-light text-chalk/65 text-sm leading-relaxed mb-6">
+            Roast a 100 lb whole pig in just 5 hours with zero supervision. Fuel-efficient burners, a powerful direct-drive 1/20hp Bison motor, and all-terrain pneumatic tires make this the ultimate on-site catering machine. Carve and serve directly on the roaster — no table needed.
+          </p>
+          <ul class="space-y-2 mb-7">
+            <li class="flex items-start gap-2 text-sm text-chalk/70">
+              <span class="text-ember mt-0.5">✓</span> 304L stainless steel · TIG welded
+            </li>
+            <li class="flex items-start gap-2 text-sm text-chalk/70">
+              <span class="text-ember mt-0.5">✓</span> Lifetime warranty on body &amp; burners
+            </li>
+            <li class="flex items-start gap-2 text-sm text-chalk/70">
+              <span class="text-ember mt-0.5">✓</span> 10" all-terrain pneumatic tires
+            </li>
+            <li class="flex items-start gap-2 text-sm text-chalk/70">
+              <span class="text-ember mt-0.5">✓</span> Included carving tray &amp; all clamps
+            </li>
+          </ul>
+          <a href="#contact" class="btn-primary w-full justify-center text-sm">Request Pricing</a>
+        </div>
+      </div>
+
+      <!-- Card 2: Charcoal Rotisserie -->
+      <div class="product-card bg-ash rounded-sm reveal" style="transition-delay:0.1s">
+        <div class="card-border rounded-sm"></div>
+        <div class="relative overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1558030006-450675393462?w=700&auto=format&fit=crop&q=80"
+            alt="Charcoal Rotisserie"
+            class="w-full aspect-[4/3] object-cover transition-transform duration-700 hover:scale-105"
+          />
+          <div class="absolute top-4 left-4 bg-smoke border border-ember/30 text-ember font-condensed font-bold text-xs tracking-widest uppercase px-3 py-1 rounded-sm">
+            Live Fire
+          </div>
+        </div>
+        <div class="p-7">
+          <h3 class="font-display text-3xl text-white tracking-wide mb-2">ULTIMATE CHARCOAL ROTISSERIE</h3>
+          <p class="font-condensed text-ember text-sm tracking-widest uppercase mb-4">Built Tough · Live-Fire Ready</p>
+          <p class="font-body font-light text-chalk/65 text-sm leading-relaxed mb-6">
+            For purists who believe in smoke and flame. Built with the same commercial-grade components as our Propane Roaster, this unit works over a BBQ, fire pit, or charcoal firebox. An adjustable-height tripod handles uneven ground. Packs flat for fast transport.
+          </p>
+          <ul class="space-y-2 mb-7">
+            <li class="flex items-start gap-2 text-sm text-chalk/70">
+              <span class="text-ember mt-0.5">✓</span> 1.2-amp motor · truck-outlet ready
+            </li>
+            <li class="flex items-start gap-2 text-sm text-chalk/70">
+              <span class="text-ember mt-0.5">✓</span> Adjustable height 21–36"
+            </li>
+            <li class="flex items-start gap-2 text-sm text-chalk/70">
+              <span class="text-ember mt-0.5">✓</span> Secure spine &amp; four-prong clamps
+            </li>
+            <li class="flex items-start gap-2 text-sm text-chalk/70">
+              <span class="text-ember mt-0.5">✓</span> Packs flat for easy storage
+            </li>
+          </ul>
+          <a href="#contact" class="btn-primary w-full justify-center text-sm">Request Pricing</a>
+        </div>
+      </div>
+
+      <!-- Card 3: Custom Packages -->
+      <div class="product-card bg-gradient-to-br from-ember/10 to-coal border border-ember/20 rounded-sm reveal" style="transition-delay:0.2s">
+        <div class="card-border rounded-sm"></div>
+        <div class="relative overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=700&auto=format&fit=crop&q=80"
+            alt="Catering package"
+            class="w-full aspect-[4/3] object-cover transition-transform duration-700 hover:scale-105"
+          />
+          <div class="absolute top-4 left-4 bg-amber text-black font-condensed font-bold text-xs tracking-widest uppercase px-3 py-1 rounded-sm">
+            Custom Build
+          </div>
+        </div>
+        <div class="p-7">
+          <h3 class="font-display text-3xl text-white tracking-wide mb-2">CATERING PACKAGES</h3>
+          <p class="font-condensed text-ember text-sm tracking-widest uppercase mb-4">Designed for Your Business</p>
+          <p class="font-body font-light text-chalk/65 text-sm leading-relaxed mb-6">
+            Running a catering operation? We'll design a complete package for your needs. Rotisserie baskets, ferris-wheel shelves for chicken, rib racks, wind guards, and more. Our clients include high-volume caterers who've grown to fleets of 4+ units.
+          </p>
+          <ul class="space-y-2 mb-7">
+            <li class="flex items-start gap-2 text-sm text-chalk/70">
+              <span class="text-ember mt-0.5">✓</span> Whole pigs, lamb, beef, turkey &amp; more
+            </li>
+            <li class="flex items-start gap-2 text-sm text-chalk/70">
+              <span class="text-ember mt-0.5">✓</span> Accessories &amp; rotisserie baskets
+            </li>
+            <li class="flex items-start gap-2 text-sm text-chalk/70">
+              <span class="text-ember mt-0.5">✓</span> Free operational training included
+            </li>
+            <li class="flex items-start gap-2 text-sm text-chalk/70">
+              <span class="text-ember mt-0.5">✓</span> Ships internationally
+            </li>
+          </ul>
+          <a href="#contact" class="btn-primary w-full justify-center text-sm ember-glow">Design My Package</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- What you can roast strip -->
+    <div class="reveal mt-16 border border-white/5 rounded-sm bg-smoke/50 px-8 py-6">
+      <p class="font-condensed text-xs tracking-widest text-mist uppercase text-center mb-5">What You Can Roast</p>
+      <div class="flex flex-wrap justify-center gap-6 md:gap-10">
+        <div class="flex items-center gap-2 text-chalk/70 text-sm font-body">🐷 Whole Hog</div>
+        <div class="flex items-center gap-2 text-chalk/70 text-sm font-body">🐑 Whole Lamb</div>
+        <div class="flex items-center gap-2 text-chalk/70 text-sm font-body">🥩 Hip of Beef</div>
+        <div class="flex items-center gap-2 text-chalk/70 text-sm font-body">🍗 Rotisserie Chicken</div>
+        <div class="flex items-center gap-2 text-chalk/70 text-sm font-body">🦃 Whole Turkey</div>
+        <div class="flex items-center gap-2 text-chalk/70 text-sm font-body">🐷 Suckling Pig</div>
+        <div class="flex items-center gap-2 text-chalk/70 text-sm font-body">🍖 Ribs &amp; Brisket</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════ HOW IT WORKS ═══ -->
+<section id="how" class="py-28 bg-ash relative overflow-hidden">
+
+  <!-- Background texture -->
+  <div class="absolute inset-0 opacity-5 pointer-events-none"
+    style="background-image: repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(249,115,22,0.4) 60px, rgba(249,115,22,0.4) 61px), repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(249,115,22,0.4) 60px, rgba(249,115,22,0.4) 61px);">
+  </div>
+
+  <div class="max-w-7xl mx-auto px-6 relative z-10">
+    <!-- Header -->
+    <div class="reveal text-center mb-20">
+      <span class="font-condensed font-semibold tracking-widest text-xs text-ember uppercase block mb-3">From Setup to Carve</span>
+      <h2 class="font-display text-5xl md:text-7xl text-white leading-none tracking-wide mb-6">
+        HOW IT <span class="fire-text">WORKS</span>
+      </h2>
+      <p class="font-body font-light text-chalk/60 max-w-lg mx-auto text-base">
+        Designed to perform without fuss — whether you're catering a 500-person event or cooking for a summer celebration.
+      </p>
+    </div>
+
+    <!-- Steps -->
+    <div class="grid md:grid-cols-4 gap-6 mb-20">
+      <!-- Step 1 -->
+      <div class="use-card rounded-sm p-7 reveal relative">
+        <span class="step-num">01</span>
+        <div class="feat-icon mb-5">🚚</div>
+        <h3 class="font-display text-2xl text-white tracking-wide mb-3">ARRIVE & DEPLOY</h3>
+        <p class="font-body font-light text-chalk/60 text-sm leading-relaxed">
+          Roll the unit into position on all-terrain pneumatic tires — over gravel, grass, or uneven ground. Setup takes minutes, not hours.
+        </p>
+      </div>
+      <!-- Step 2 -->
+      <div class="use-card rounded-sm p-7 reveal relative" style="transition-delay:0.1s">
+        <span class="step-num">02</span>
+        <div class="feat-icon mb-5">🔥</div>
+        <h3 class="font-display text-2xl text-white tracking-wide mb-3">LOAD & IGNITE</h3>
+        <p class="font-body font-light text-chalk/60 text-sm leading-relaxed">
+          Secure the meat with our patented clamps. Light the burners or build your fire. The motorized rotisserie takes over — no babysitting required.
+        </p>
+      </div>
+      <!-- Step 3 -->
+      <div class="use-card rounded-sm p-7 reveal relative" style="transition-delay:0.2s">
+        <span class="step-num">03</span>
+        <div class="feat-icon mb-5">⏱</div>
+        <h3 class="font-display text-2xl text-white tracking-wide mb-3">ROAST TO PERFECTION</h3>
+        <p class="font-body font-light text-chalk/60 text-sm leading-relaxed">
+          Consistent, even heat delivers perfectly crisped skin and juicy, tender meat — every time. A 100 lb pig is ready in as little as 5 hours.
+        </p>
+      </div>
+      <!-- Step 4 -->
+      <div class="use-card rounded-sm p-7 reveal relative" style="transition-delay:0.3s">
+        <span class="step-num">04</span>
+        <div class="feat-icon mb-5">🍽</div>
+        <h3 class="font-display text-2xl text-white tracking-wide mb-3">CARVE & WOW</h3>
+        <p class="font-body font-light text-chalk/60 text-sm leading-relaxed">
+          Hoist, carve, and serve directly on the roaster. Use it as a hot-hold and presentation station. Your guests will never forget the spectacle.
+        </p>
+      </div>
+    </div>
+
+    <!-- Use cases strip -->
+    <div class="section-rule mb-14 reveal"></div>
+    <div class="reveal">
+      <p class="font-condensed text-xs tracking-widest text-mist uppercase text-center mb-8">Who Uses PigOut Roasters</p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <span class="px-5 py-2.5 rounded-full border border-white/10 font-condensed text-sm tracking-wider text-chalk/70 hover:border-ember/40 hover:text-chalk transition-all">Wedding Caterers</span>
+        <span class="px-5 py-2.5 rounded-full border border-white/10 font-condensed text-sm tracking-wider text-chalk/70 hover:border-ember/40 hover:text-chalk transition-all">Golf &amp; Country Clubs</span>
+        <span class="px-5 py-2.5 rounded-full border border-white/10 font-condensed text-sm tracking-wider text-chalk/70 hover:border-ember/40 hover:text-chalk transition-all">Ski Resorts</span>
+        <span class="px-5 py-2.5 rounded-full border border-white/10 font-condensed text-sm tracking-wider text-chalk/70 hover:border-ember/40 hover:text-chalk transition-all">Food Festivals</span>
+        <span class="px-5 py-2.5 rounded-full border border-white/10 font-condensed text-sm tracking-wider text-chalk/70 hover:border-ember/40 hover:text-chalk transition-all">Beach Bars &amp; Restaurants</span>
+        <span class="px-5 py-2.5 rounded-full border border-white/10 font-condensed text-sm tracking-wider text-chalk/70 hover:border-ember/40 hover:text-chalk transition-all">Corporate Events</span>
+        <span class="px-5 py-2.5 rounded-full border border-white/10 font-condensed text-sm tracking-wider text-chalk/70 hover:border-ember/40 hover:text-chalk transition-all">BBQ Enthusiasts</span>
+        <span class="px-5 py-2.5 rounded-full border border-white/10 font-condensed text-sm tracking-wider text-chalk/70 hover:border-ember/40 hover:text-chalk transition-all">Holiday &amp; Lechon Events</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════ WHY PIGOUT ═══ -->
+<section id="why" class="py-28 bg-coal">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid lg:grid-cols-2 gap-16 items-start">
+
+      <!-- Left: text -->
+      <div class="reveal">
+        <div class="flame-divider mb-6"></div>
+        <span class="font-condensed font-semibold tracking-widest text-xs text-ember uppercase block mb-4">The PigOut Difference</span>
+        <h2 class="font-display text-5xl md:text-6xl text-white leading-none tracking-wide mb-8">
+          WHY SERIOUS<br>OPERATORS<br><span class="fire-text">CHOOSE US.</span>
+        </h2>
+        <p class="font-body font-light text-chalk/65 text-base leading-relaxed mb-10">
+          There's no shortage of pig roasters on the market. But PigOut is the only one engineered by a career caterer who's cooked in every condition imaginable — and built this machine to never let you down.
+        </p>
+
+        <!-- Feature list -->
+        <div class="space-y-6">
+          <div class="flex gap-5">
+            <div class="feat-icon flex-shrink-0">🏗</div>
+            <div>
+              <h4 class="font-condensed font-bold text-white tracking-wide text-base uppercase mb-1">Uncompromising Construction</h4>
+              <p class="font-body font-light text-chalk/60 text-sm leading-relaxed">Hand-tooled from 304L 16-gauge food/medical-grade stainless steel. TIG welded for strength. Every unit ships from Ontario with zero shortcuts taken.</p>
+            </div>
+          </div>
+          <div class="flex gap-5">
+            <div class="feat-icon flex-shrink-0">⚡</div>
+            <div>
+              <h4 class="font-condensed font-bold text-white tracking-wide text-base uppercase mb-1">Record-Speed Roasting</h4>
+              <p class="font-body font-light text-chalk/60 text-sm leading-relaxed">A 100 lb whole hog, roasted in 5 hours with no supervision. Consistent heat means consistent results — no flare-ups, no cold spots, no disasters.</p>
+            </div>
+          </div>
+          <div class="flex gap-5">
+            <div class="feat-icon flex-shrink-0">🎭</div>
+            <div>
+              <h4 class="font-condensed font-bold text-white tracking-wide text-base uppercase mb-1">Show-Stopping Presentation</h4>
+              <p class="font-body font-light text-chalk/60 text-sm leading-relaxed">Forget ugly black boxes and chicken wire. The PigOut Roaster is an event centrepiece. Guests stop and stare. Your brand gets remembered.</p>
+            </div>
+          </div>
+          <div class="flex gap-5">
+            <div class="feat-icon flex-shrink-0">🌍</div>
+            <div>
+              <h4 class="font-condensed font-bold text-white tracking-wide text-base uppercase mb-1">Tested in Every Climate</h4>
+              <p class="font-body font-light text-chalk/60 text-sm leading-relaxed">From beach bars in St. Martin to ski resorts in Ontario — our stainless steel doesn't rust, pit, or fail. Lifetime warranty on the body and burners backs that promise.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: testimonials + award -->
+      <div class="space-y-6 reveal">
+        <!-- Award badge -->
+        <div class="bg-gradient-to-br from-amber/10 to-coal border border-amber/25 rounded-sm p-6 flex items-center gap-6">
+          <div class="text-5xl">🏆</div>
+          <div>
+            <p class="font-display text-xl text-amber tracking-wide">AWARD OF EXCELLENCE</p>
+            <p class="font-condensed text-sm text-chalk/60 tracking-wider">National BBQ Association · Industry Leader since 2008</p>
+          </div>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="testimonial-card rounded-sm p-7">
+          <p class="font-body italic text-chalk/75 text-base leading-relaxed mb-5">
+            "I have cooked pigs, barbecued chickens, roast beef and ribs — and in all honesty, you cannot find an easier product to work with. Absolutely 5 stars. Catering eye candy, one of a kind, and certainly the very best piece of catering equipment I have ever owned."
+          </p>
+          <p class="font-condensed text-xs tracking-widest text-ember uppercase">— Verified PigOut Customer</p>
+        </div>
+
+        <div class="testimonial-card rounded-sm p-7">
+          <p class="font-body italic text-chalk/75 text-base leading-relaxed mb-5">
+            "The greatest invention of the barbecue industry I have ever seen. Very easy to set up and use. Nice looking and easy to transport. After our first season, we bought a second unit."
+          </p>
+          <p class="font-condensed text-xs tracking-widest text-ember uppercase">— Inboden's Catering, Chicago (4 units)</p>
+        </div>
+
+        <!-- Stat boxes -->
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-smoke/60 border border-white/5 rounded-sm p-5 text-center">
+            <p class="font-display text-4xl fire-text mb-1">304L</p>
+            <p class="font-condensed text-xs text-mist tracking-widest uppercase">Stainless Steel Grade</p>
+          </div>
+          <div class="bg-smoke/60 border border-white/5 rounded-sm p-5 text-center">
+            <p class="font-display text-4xl fire-text mb-1">∞</p>
+            <p class="font-condensed text-xs text-mist tracking-widest uppercase">Lifetime Warranty</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════ GALLERY ═══ -->
+<section class="py-28 bg-ash">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="reveal text-center mb-16">
+      <span class="font-condensed font-semibold tracking-widest text-xs text-ember uppercase block mb-3">The Craft in Action</span>
+      <h2 class="font-display text-5xl md:text-6xl text-white leading-none tracking-wide">
+        FIRE. FLAVOR. <span class="fire-text">SPECTACLE.</span>
+      </h2>
+    </div>
+
+    <!-- Masonry-style grid -->
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-3 reveal">
+      <!-- Large left -->
+      <div class="gallery-item rounded-sm col-span-2 md:col-span-1 row-span-2">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=700&auto=format&fit=crop&q=80" alt="BBQ roast" class="w-full h-full object-cover min-h-[260px]" />
+        <div class="overlay"></div>
+      </div>
+      <div class="gallery-item rounded-sm">
+        <img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=600&auto=format&fit=crop&q=80" alt="Fire cooking" class="w-full aspect-[4/3] object-cover" />
+        <div class="overlay"></div>
+      </div>
+      <div class="gallery-item rounded-sm">
+        <img src="https://images.unsplash.com/photo-1558030006-450675393462?w=600&auto=format&fit=crop&q=80" alt="Catering event" class="w-full aspect-[4/3] object-cover" />
+        <div class="overlay"></div>
+      </div>
+      <div class="gallery-item rounded-sm">
+        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&auto=format&fit=crop&q=80" alt="Grilled meat" class="w-full aspect-[4/3] object-cover" />
+        <div class="overlay"></div>
+      </div>
+      <div class="gallery-item rounded-sm">
+        <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=600&auto=format&fit=crop&q=80" alt="Roasted result" class="w-full aspect-[4/3] object-cover" />
+        <div class="overlay"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════ CTA SECTION ═══ -->
+<section id="contact" class="relative py-32 bg-coal overflow-hidden">
+
+  <!-- Fire gradient backdrop -->
+  <div class="absolute inset-0 bg-gradient-to-br from-ember/20 via-black to-amber/10 pointer-events-none"></div>
+  <div class="absolute -top-24 right-0 w-96 h-96 bg-ember/10 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="absolute -bottom-24 left-0 w-96 h-96 bg-amber/10 rounded-full blur-3xl pointer-events-none"></div>
+
+  <div class="max-w-4xl mx-auto px-6 text-center relative z-10 reveal">
+    <div class="flame-divider mx-auto mb-8"></div>
+    <span class="font-condensed font-semibold tracking-widest text-xs text-ember uppercase block mb-4">Ready to Invest?</span>
+    <h2 class="font-display text-5xl md:text-7xl text-white leading-none tracking-wide mb-8">
+      LET'S BUILD YOUR<br><span class="fire-text">PERFECT ROASTER.</span>
+    </h2>
+    <p class="font-body font-light text-chalk/65 text-lg max-w-xl mx-auto mb-12 leading-relaxed">
+      Whether you're launching a catering business or upgrading your existing equipment, our team will design the right package — and back it with industry-leading support.
+    </p>
+
+    <!-- Contact options -->
+    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-14">
+      <a href="tel:18007373750" class="btn-primary ember-glow text-base">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+        1 (800) 737-3750
+      </a>
+      <a href="mailto:sales@pigoutroasters.com" class="btn-outline text-base">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+        sales@pigoutroasters.com
+      </a>
+    </div>
+
+    <!-- Trust badges -->
+    <div class="flex flex-wrap justify-center gap-6 text-chalk/40 text-xs font-condensed tracking-widest uppercase">
+      <span>✓ Made in North America</span>
+      <span>✓ Ships Internationally</span>
+      <span>✓ Free Training Included</span>
+      <span>✓ Lifetime Warranty</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════ FOOTER ═══ -->
+<footer class="bg-coal border-t border-white/5 pt-16 pb-8">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid md:grid-cols-4 gap-12 mb-12">
+
+      <!-- Brand -->
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-3 mb-5">
+          <span class="text-ember text-2xl">🔥</span>
+          <div>
+            <span class="font-display text-2xl tracking-wider text-white">PIGOUT</span>
+            <span class="font-display text-2xl tracking-wider fire-text ml-1">ROASTERS</span>
+          </div>
+        </div>
+        <p class="font-body font-light text-chalk/50 text-sm leading-relaxed max-w-xs mb-6">
+          The world's best commercial pig roasters. Hand-built in Ontario, Canada. Trusted by caterers, clubs, and enthusiasts worldwide since 2008.
+        </p>
+        <div class="space-y-2">
+          <p class="text-chalk/50 text-sm font-body">📞 <a href="tel:18007373750" class="hover:text-ember transition-colors">1 (800) 737-3750 ext. 1</a></p>
+          <p class="text-chalk/50 text-sm font-body">✉ <a href="mailto:sales@pigoutroasters.com" class="hover:text-ember transition-colors">sales@pigoutroasters.com</a></p>
+          <p class="text-chalk/50 text-sm font-body">📍 Ontario, Canada</p>
+        </div>
+      </div>
+
+      <!-- Products -->
+      <div>
+        <h4 class="font-condensed font-bold text-white tracking-widest text-xs uppercase mb-5">Equipment</h4>
+        <ul class="space-y-3 text-chalk/50 text-sm font-body">
+          <li><a href="#products" class="hover:text-ember transition-colors">Propane Roaster</a></li>
+          <li><a href="#products" class="hover:text-ember transition-colors">Charcoal Rotisserie</a></li>
+          <li><a href="#products" class="hover:text-ember transition-colors">Catering Packages</a></li>
+          <li><a href="#products" class="hover:text-ember transition-colors">Accessories</a></li>
+        </ul>
+      </div>
+
+      <!-- Company -->
+      <div>
+        <h4 class="font-condensed font-bold text-white tracking-widest text-xs uppercase mb-5">Company</h4>
+        <ul class="space-y-3 text-chalk/50 text-sm font-body">
+          <li><a href="#about" class="hover:text-ember transition-colors">About Us</a></li>
+          <li><a href="#why" class="hover:text-ember transition-colors">Why PigOut</a></li>
+          <li><a href="#contact" class="hover:text-ember transition-colors">Contact</a></li>
+          <li><a href="https://pigout.ca" target="_blank" class="hover:text-ember transition-colors">Find a Caterer</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-rule mb-8"></div>
+
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-chalk/30 text-xs font-condensed tracking-wider">
+      <p>© 2024 PigOut Roasters. All rights reserved. Made in North America.</p>
+      <p class="fire-text font-display text-base tracking-widest">WOW YOUR GUESTS. EVERY TIME.</p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ════════════════════════════════ SCRIPTS ═══ -->
+<script>
+  // Sticky navbar
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Mobile menu
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  function closeMobile() { mobileMenu.classList.remove('open'); }
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.transitionDelay = entry.target.style.transitionDelay || '0s';
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Stagger siblings in reveal groups
+  document.querySelectorAll('.grid').forEach(grid => {
+    const reveals = grid.querySelectorAll('.reveal');
+    reveals.forEach((el, i) => {
+      if (!el.style.transitionDelay) el.style.transitionDelay = `${i * 0.1}s`;
+    });
+  });
+</script>
+</body>
+</html>
